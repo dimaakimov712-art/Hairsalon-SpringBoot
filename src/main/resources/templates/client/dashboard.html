@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5">
+    <h2 class="mb-4"><i class="bi bi-person-circle"></i> Личный кабинет</h2>
+    <p>Добро пожаловать, <strong th:text="${user.firstName} + ' ' + ${user.lastName}">Клиент</strong>!</p>
+
+    <div th:if="${param.booked}" class="alert alert-success">
+        <i class="bi bi-check-circle"></i> Бронирование успешно создано!
+    </div>
+    <div th:if="${param.cancelled}" class="alert alert-warning">
+        <i class="bi bi-x-circle"></i> Бронирование отменено
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3 mb-2">
+            <a href="/client/profile" class="btn btn-outline-secondary btn-lg w-100">
+                <i class="bi bi-person-gear"></i> Мой профиль
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="/client/booking" class="btn btn-primary btn-lg w-100">
+                <i class="bi bi-calendar-plus"></i> Записаться
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="/client/schedule" class="btn btn-outline-info btn-lg w-100">
+                <i class="bi bi-calendar-week"></i> Расписание
+            </a>
+        </div>
+        <div class="col-md-3 mb-2">
+            <a href="/client/reviews" class="btn btn-outline-warning btn-lg w-100">
+                <i class="bi bi-star"></i> Оставить отзыв
+            </a>
+        </div>
+    </div>
+
+    <h4 class="mt-5"><i class="bi bi-calendar-check"></i> Мои записи</h4>
+    
+    <div th:if="${#lists.isEmpty(bookings)}" class="alert alert-info">
+        <i class="bi bi-info-circle"></i> У вас пока нет записей. <a href="/client/booking">Записаться на прием</a>
+    </div>
+    
+    <div class="table-responsive" th:if="${!#lists.isEmpty(bookings)}">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Услуга</th>
+                    <th>Мастер</th>
+                    <th>Дата и время</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.service.name}">Услуга</td>
+                    <td th:text="${booking.master.firstName} + ' ' + ${booking.master.lastName}">Мастер</td>
+                    <td th:text="${#temporals.format(booking.bookingTime, 'dd.MM.yyyy HH:mm')}">Дата</td>
+                    <td>
+                        <span class="badge" th:classappend="${booking.status == 'pending' ? 'badge-pending' : (booking.status == 'confirmed' ? 'badge-confirmed' : 'badge-cancelled')}"
+                              th:text="${booking.status == 'pending' ? 'Ожидает' : (booking.status == 'confirmed' ? 'Подтверждено' : 'Отменено')}">Статус</span>
+                    </td>
+                    <td>
+                        <form th:if="${booking.status == 'pending'}" th:action="@{/client/booking/{id}/cancel(id=${booking.bookingId})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Отменить запись?')"><i class="bi bi-x"></i> Отменить</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <a th:if="${!#lists.isEmpty(bookings)}" href="/client/bookings" class="btn btn-outline-primary">
+        <i class="bi bi-list"></i> Все записи с фильтрами
+    </a>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

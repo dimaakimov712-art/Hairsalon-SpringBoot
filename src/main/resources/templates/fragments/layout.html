@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'Салон красоты'">Салон красоты</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #c9a86c;
+            --secondary-color: #2c2c2c;
+            --accent-color: #e8d5b7;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--secondary-color) 0%, #3d3d3d 100%) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .navbar-brand {
+            color: var(--primary-color) !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #fff !important;
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: #b8955b;
+            border-color: #b8955b;
+            color: var(--secondary-color);
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #4a4a4a 100%);
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+        .hero-section h1 {
+            color: var(--primary-color);
+        }
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        .table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .badge-pending { background: #ffc107; color: #000; }
+        .badge-confirmed { background: #28a745; }
+        .badge-cancelled { background: #dc3545; }
+    </style>
+</head>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/"><i class="bi bi-scissors"></i> Салон красоты</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" href="/"><i class="bi bi-house"></i> Главная</a></li>
+                <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" href="/services"><i class="bi bi-list-check"></i> Услуги</a></li>
+                <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" href="/masters"><i class="bi bi-people"></i> Мастера</a></li>
+                <li class="nav-item" sec:authorize="isAuthenticated()"><a class="nav-link" href="/reviews"><i class="bi bi-star"></i> Отзывы</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about"><i class="bi bi-person-badge"></i> Об авторе</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link" href="/login"><i class="bi bi-box-arrow-in-right"></i> Войти</a>
+                </li>
+                <li class="nav-item" sec:authorize="!isAuthenticated()">
+                    <a class="nav-link" href="/register"><i class="bi bi-person-plus"></i> Регистрация</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link" href="/dashboard"><i class="bi bi-speedometer2"></i> Личный кабинет</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <form th:action="@{/logout}" method="post" class="d-inline">
+                        <button type="submit" class="nav-link btn btn-link"><i class="bi bi-box-arrow-right"></i> Выход</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="footer">
+    <div class="container text-center">
+        <p><i class="bi bi-scissors"></i> Салон красоты © 2025</p>
+        <p><i class="bi bi-telephone"></i> +7 (999) 123-45-67 | <i class="bi bi-envelope"></i> info@salon.com</p>
+    </div>
+</footer>
+</html>
+

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5">
+    <h2 class="mb-4"><i class="bi bi-calendar-check"></i> Мои записи</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form th:action="@{/client/bookings}" method="get" class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label">Статус</label>
+                    <select name="status" class="form-select">
+                        <option value="">Все</option>
+                        <option value="pending" th:selected="${status == 'pending'}">Ожидает</option>
+                        <option value="confirmed" th:selected="${status == 'confirmed'}">Подтверждено</option>
+                        <option value="cancelled" th:selected="${status == 'cancelled'}">Отменено</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Сортировка</label>
+                    <select name="sort" class="form-select">
+                        <option value="date" th:selected="${sort == 'date'}">По дате</option>
+                        <option value="service" th:selected="${sort == 'service'}">По услуге</option>
+                        <option value="master" th:selected="${sort == 'master'}">По мастеру</option>
+                        <option value="status" th:selected="${sort == 'status'}">По статусу</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Порядок</label>
+                    <select name="order" class="form-select">
+                        <option value="desc" th:selected="${order == 'desc'}">По убыванию</option>
+                        <option value="asc" th:selected="${order == 'asc'}">По возрастанию</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2"><i class="bi bi-filter"></i> Применить</button>
+                    <a href="/client/bookings" class="btn btn-secondary"><i class="bi bi-x"></i></a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(bookings)}" class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Записи не найдены
+    </div>
+
+    <div class="table-responsive" th:if="${!#lists.isEmpty(bookings)}">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Услуга</th>
+                    <th>Мастер</th>
+                    <th>Дата и время</th>
+                    <th>Статус</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td th:text="${booking.service.name}">Услуга</td>
+                    <td th:text="${booking.master.firstName} + ' ' + ${booking.master.lastName}">Мастер</td>
+                    <td th:text="${#temporals.format(booking.bookingTime, 'dd.MM.yyyy HH:mm')}">Дата</td>
+                    <td>
+                        <span class="badge" th:classappend="${booking.status == 'pending' ? 'badge-pending' : (booking.status == 'confirmed' ? 'badge-confirmed' : 'badge-cancelled')}"
+                              th:text="${booking.status == 'pending' ? 'Ожидает' : (booking.status == 'confirmed' ? 'Подтверждено' : 'Отменено')}">Статус</span>
+                    </td>
+                    <td>
+                        <form th:if="${booking.status == 'pending'}" th:action="@{/client/booking/{id}/cancel(id=${booking.bookingId})}" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Отменить запись?')"><i class="bi bi-x"></i> Отменить</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <p class="text-muted">Всего: <span th:text="${#lists.size(bookings)}">0</span> записей</p>
+
+    <a href="/client/dashboard" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Назад</a>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

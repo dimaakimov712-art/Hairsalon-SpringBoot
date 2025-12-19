@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body text-center p-5">
+                    <i class="bi bi-person-badge display-1 text-warning mb-4"></i>
+                    <h2 class="mb-4">Об авторе</h2>
+                    <hr>
+                    <div class="mt-4">
+                        <p class="h5 mb-3"><strong>ФИО:</strong> Акимов Дмитрий Вячеславович</p>
+                        <p class="h5 mb-3"><strong>Группа:</strong> ПИ23-1</p>
+                        <p class="h5 mb-3"><strong>Учебное заведение:</strong> Финансовый Университет при Правительстве РФ</p>
+                    </div>
+                    <hr>
+                    <p class="text-muted mt-4">
+                        <i class="bi bi-info-circle"></i> Курсовая работа: Информационно-справочная система парикмахерской
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

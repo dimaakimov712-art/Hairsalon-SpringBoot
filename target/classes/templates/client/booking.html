@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4"><i class="bi bi-calendar-plus"></i> Записаться на прием</h3>
+
+                    <form th:action="@{/client/booking}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Выберите услугу</label>
+                            <select name="serviceId" class="form-select" required>
+                                <option value="">-- Выберите услугу --</option>
+                                <option th:each="service : ${services}" 
+                                        th:value="${service.serviceId}" 
+                                        th:text="${service.name} + ' - ' + ${service.price} + ' ₽ (' + ${service.duration} + ' мин)'">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Выберите мастера</label>
+                            <select name="masterId" class="form-select" required>
+                                <option value="">-- Выберите мастера --</option>
+                                <option th:each="master : ${masters}" 
+                                        th:value="${master.userId}" 
+                                        th:text="${master.firstName} + ' ' + ${master.lastName}">
+                                </option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Дата и время</label>
+                            <input type="datetime-local" name="bookingTime" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-check-circle"></i> Записаться
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

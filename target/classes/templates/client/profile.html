@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body p-5">
+                    <h3 class="text-center mb-4"><i class="bi bi-person-circle"></i> Личная информация</h3>
+
+                    <div th:if="${param.updated}" class="alert alert-success">
+                        <i class="bi bi-check-circle"></i> Данные успешно обновлены!
+                    </div>
+
+                    <form th:action="@{/client/profile}" method="post">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Имя</label>
+                                <input type="text" name="firstName" th:value="${user.firstName}" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Фамилия</label>
+                                <input type="text" name="lastName" th:value="${user.lastName}" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Имя пользователя</label>
+                            <input type="text" th:value="${user.username}" class="form-control" disabled>
+                            <small class="text-muted">Логин нельзя изменить</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" th:value="${user.email}" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Телефон</label>
+                            <input type="tel" name="phone" th:value="${user.phone}" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Дата регистрации</label>
+                            <input type="text" th:value="${#temporals.format(user.createdAt, 'dd.MM.yyyy HH:mm')}" class="form-control" disabled>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-check"></i> Сохранить изменения
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-3">
+        <a href="/client/dashboard" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Назад</a>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
